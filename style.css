@@ -1,0 +1,121 @@
+.page {
+    min-height: 100vh;
+    transition: transform 0.5s ease-in-out,
+                opacity 0.5s ease-in-out;
+}
+
+/* Keluar ke kiri */
+.page.slide-out {
+    transform: translateX(-100%);
+    opacity: 0;
+}
+
+/* Keluar ke kanan */
+.page.slide-out-right {
+    transform: translateX(100%);
+    opacity: 0;
+}
+
+/* Masuk dari kanan */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Masuk dari kiri */
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.slide-in {
+    animation: slideIn 0.5s ease-in-out;
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.5s ease-in-out;
+}
+.btn-edit {
+    background-color: #ffc107;
+    color: black;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-right: 5px;
+}
+
+.btn-edit:hover {
+    background-color: #e0a800;
+}
+
+.btn-hapus {
+    background-color: #dc3545;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.btn-hapus:hover {
+    background-color: #a71d2a;
+}
+/* Background halaman Edit Anggota */
+body.edit-page {
+    background-color: #000000;
+    color: white;
+    margin: 0;
+}
+
+/* Container Edit Anggota */
+.edit-container {
+    max-width: 550px;
+    margin: 60px auto;
+    padding: 35px;
+    background-color: #1a1a1a;
+    color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+/* Judul */
+.edit-container h2 {
+    color: white;
+    text-align: center;
+}
+
+/* Deskripsi */
+.edit-container p {
+    color: #cccccc;
+    text-align: center;
+}
+
+/* Label Form */
+.edit-container .form-group label {
+    color: white;
+    text-align: center;
+}
+
+/* Input Form */
+.edit-container input,
+.edit-container textarea,
+.edit-container select {
+    text-align: center;
+    background-color: #333333;
+    color: white;
+    border: 1px solid #555555;
+}

@@ -6,7 +6,7 @@ include 'koneksi.php';
 <head>
     <meta charset="UTF-8">
     <title>Data Anggota - Gym Dadan Bysep </title>
-
+    <link rel="stylesheet" href="style.css">
 
 <style>
 
@@ -17,6 +17,7 @@ include 'koneksi.php';
         top: 40px;
         left: 40px; 
     }
+
     .btn {
         background-color: blue;
         color: white;
@@ -25,6 +26,7 @@ include 'koneksi.php';
         border-radius: 5px;
         cursor: pointer;
     }
+
     .text {
         color: orange;
     }
@@ -34,6 +36,7 @@ include 'koneksi.php';
 
 </head>
 <body align="center" style="background-color: black">
+    <div class="page">
     <h2 style="color: orange">List Member GYM DADAN BYSEP</h2>
     
     
@@ -59,14 +62,22 @@ include 'koneksi.php';
             while ($row = mysqli_fetch_assoc($result)) {
                 echo "<tr>";
                 echo "<td>" . $row['id_anggota'] . "</td>";
-                echo "<td>" . $row['nama_anggota'] . "</td>";
-                echo "<td>" . $row['jenis_kelamin'] . "</td>";
-                echo "<td>" . $row['alamat'] . "</td>";
-                echo "<td>" . $row['no_hp'] . "</td>";
-                echo "<td>
-                        <a href='edit_anggota.php?id=" . $row['id_anggota'] . "'>Edit</a> | 
-                        <a href='hapus_anggota.php?id=" . $row['id_anggota'] . "' onclick='return confirm(\"Yakin hapus data?\")'>Hapus</a>
-                      </td>";
+                echo "<td>" . htmlspecialchars($row['nama_anggota']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['jenis_kelamin']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['alamat']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['no_hp']) . "</td>";
+
+                echo "<td>";
+
+                echo '<a href="edit_anggota.php?id='
+                    . (int)$row['id_anggota']
+                    . '" class="btn-edit">Edit</a> ';
+
+                echo '<a href="hapus_anggota.php?id='
+                    . (int)$row['id_anggota']
+                    . '" class="btn-hapus">Hapus</a>';
+
+                echo "</td>";
                 echo "</tr>";
             }
             ?>
@@ -74,6 +85,21 @@ include 'koneksi.php';
 
     </table>
     <br>
+    
     <button class="btn" onclick="window.location.href='tambah_anggota.php'">Tambah Anggota Baru</button>
+
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const page = document.querySelector('.page');
+
+            if (sessionStorage.getItem('arahSlide') === 'kanan') {
+                page.classList.add('slide-in-left');
+
+                sessionStorage.removeItem('arahSlide');
+            }
+        });
+    </script>
+
 </body>
 </html>
