@@ -5,7 +5,7 @@ include 'koneksi.php';
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Data Anggota - Gym Dadan Bysep</title>
+    <title>Data Anggota - Gym Dadan Bysep QWERTYU</title>
 </head>
 <body>
     <h2>aData Anggota Gym Dadan Bysep COY</h2>
