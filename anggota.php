@@ -8,7 +8,7 @@ include 'koneksi.php';
     <title>Data Anggota - Gym Dadan Bysep</title>
 </head>
 <body>
-    <h2>aData Anggota Gym Dadan Bysep COY</h2>
+    <h2>Data Anggota Gym Dadan Bysep</h2>
     <a href="tambah_anggota.php">Tambah Anggota Baru</a><br><br>
     
     <table border="1" cellpadding="8" cellspacing="0">
