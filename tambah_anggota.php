@@ -22,27 +22,91 @@ if (isset($_POST['submit'])) {
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Tambah Anggota - Gym Dadan Bysep</title>
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .text {
+            color: orange;
+        }
+        .logo {
+            width: 110px;
+            height: auto;
+            position: absolute;
+            top: 40px;
+            left: 40px; 
+        }
+        .btn {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 1.5s ease-in-out;
+        }
+    </style>
+
 </head>
-<body>
-    <h2>Tambah Anggota Baru</h2>
+<body align="center" style="background-color: black">
+
+    <div class="page slide-in">
+
+    <img align="left" src="LOGO_UNJANI-removebg-preview.png" class="logo" > //logo
+
+    <h2 style="color: orange">TAMBAH ANGGOTA</h2>
     <form method="POST" action="">
-        <label>Nama Anggota:</label><br>
-        <input type="text" name="nama_anggota" required><br><br>
+        <label class="text">Nama Member :</label><br>
+        <input type="text" placeholder="Masukkan Nama" name="nama_anggota" required><br><br>
         
-        <label>Jenis Kelamin:</label><br>
+        <label class="text">Jenis Kelamin:</label><br>
         <select name="jenis_kelamin" required>
             <option value="Laki-laki">Laki-laki</option>
             <option value="Perempuan">Perempuan</option>
         </select><br><br>
         
-        <label>Alamat:</label><br>
-        <input type="text" name="alamat" required><br><br>
+        <label class="text">Alamat:</label><br>
+        <input type="text" placeholder="Masukkan Alamat" name="alamat" required><br><br>
         
-        <label>No HP:</label><br>
-        <input type="text" name="no_hp" required><br><br>
+        <label class="text">No HP:</label><br>
+        <input type="text" placeholder="Masukkan No" name="no_hp" required><br><br>
         
-        <button type="submit" name="submit">Simpan Anggota</button>
+        <button class="btn" type="button" onclick="kembali()"> Kembali </button>
+        
+        <button class="btn" type="submit" name="submit">Simpan Anggota</button>
+
     </form>
+    </div>
+
+    <script>
+        function kembali() {
+            const page = document.querySelector('.page');
+
+            page.classList.remove('slide-in');
+
+            page.classList.add('slide-out-right');
+
+            sessionStorage.setItem('arahSlide', 'kanan');
+
+            setTimeout(function() {
+                window.location.href = 'anggota.php';
+            }, 500);
+        }
+    </script>
+
 </body>
 </html>
